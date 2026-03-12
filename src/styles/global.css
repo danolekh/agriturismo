@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/*
+  Global design tokens for Oasi Kabir agriturismo.
+  --header-height is used by Header and Hero to coordinate layout.
+  Color palette inspired by Tuscan countryside: warm earth tones with olive accents.
+*/
+
+@theme {
+  --color-cream: #FAF6F1;
+  --color-olive: #5C6B4F;
+  --color-olive-dark: #3D4A33;
+  --color-terracotta: #C4703F;
+  --color-terracotta-dark: #A35A2F;
+  --color-charcoal: #2C2C2C;
+  --color-warm-gray: #8A8278;
+  --color-sand: #E8DFD3;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@layer base {
+  :root {
+    --header-height: 80px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: var(--color-cream);
+    margin: 0;
+  }
+
+  html[data-menu-open] body {
+    overflow: hidden;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+  }
+}

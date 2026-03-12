@@ -1,0 +1,27 @@
+---
+/**
+ * ExperiencesSection — Glowing title + activities carousel
+ * @usage Used in index.astro as <ExperiencesSection />
+ */
+import ActivitiesCarousel from "./ActivitiesCarousel.astro";
+---
+
+<section id="experiences" class="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+  <h2 class="glow-text text-center font-serif text-3xl font-semibold uppercase tracking-wider text-olive-dark md:text-5xl">
+    Esperienze in Natura
+  </h2>
+
+  <div class="mt-12 md:mt-16">
+    <ActivitiesCarousel />
+  </div>
+</section>
+
+<style>
+  .glow-text {
+    text-shadow:
+      0 0 10px rgba(92, 107, 79, 0.3),
+      0 0 20px rgba(92, 107, 79, 0.2),
+      0 0 40px rgba(196, 112, 63, 0.15),
+      0 0 60px rgba(196, 112, 63, 0.1);
+  }
+</style>

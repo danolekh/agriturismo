@@ -1,0 +1,47 @@
+---
+/**
+ * MenuOverlay — Full-screen navigation overlay, toggled via data-menu-open on <html>
+ * @usage Used in index.astro as <MenuOverlay />
+ */
+---
+
+<nav
+  id="menu-overlay"
+  class="pointer-events-none invisible fixed inset-0 z-40 flex items-center justify-center bg-charcoal/95 opacity-0 transition-all duration-300"
+  aria-hidden="true"
+>
+  <ul class="flex flex-col items-center gap-8 text-center">
+    <li><a href="#" class="font-serif text-3xl text-cream transition-colors hover:text-terracotta md:text-4xl">Home</a></li>
+    <li><a href="#rooms" class="font-serif text-3xl text-cream transition-colors hover:text-terracotta md:text-4xl">Rooms</a></li>
+    <li><a href="#experiences" class="font-serif text-3xl text-cream transition-colors hover:text-terracotta md:text-4xl">Experiences</a></li>
+    <li><a href="#contact" class="font-serif text-3xl text-cream transition-colors hover:text-terracotta md:text-4xl">Contact</a></li>
+    <li>
+      <a
+        href="#book"
+        class="inline-block rounded-sm bg-terracotta px-8 py-3 font-sans text-lg font-medium text-cream transition-colors hover:bg-terracotta-dark"
+      >
+        Book Now
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<style>
+  html[data-menu-open] #menu-overlay {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const overlay = document.getElementById("menu-overlay");
+  overlay?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      document.documentElement.removeAttribute("data-menu-open");
+      const toggle = document.getElementById("menu-toggle");
+      toggle?.setAttribute("aria-expanded", "false");
+      toggle?.setAttribute("aria-label", "Open menu");
+    });
+  });
+</script>

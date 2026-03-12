@@ -1,0 +1,42 @@
+---
+/**
+ * RoomCard — Single room card with image placeholder and details
+ * @props { name: string, description: string, capacity: string, reversed: boolean }
+ * @usage Used in RoomsSection.astro as <RoomCard />
+ */
+
+interface Props {
+  name: string;
+  description: string;
+  capacity: string;
+  reversed?: boolean;
+}
+
+const { name, description, capacity, reversed = false } = Astro.props;
+---
+
+<article class="grid gap-8 md:grid-cols-2 md:gap-12">
+  <!-- Image placeholder -->
+  <div class={`aspect-[4/3] rounded-lg bg-sand flex items-center justify-center ${reversed ? "md:order-2" : ""}`}>
+    <span class="text-warm-gray text-sm">Room image</span>
+  </div>
+
+  <!-- Details -->
+  <div class={`flex flex-col justify-center ${reversed ? "md:order-1" : ""}`}>
+    <h3 class="font-serif text-2xl font-semibold text-olive-dark md:text-3xl">
+      {name}
+    </h3>
+    <p class="mt-3 text-lg leading-relaxed text-warm-gray">
+      {description}
+    </p>
+    <p class="mt-2 text-sm font-medium text-charcoal/60">
+      {capacity}
+    </p>
+    <a
+      href="#book"
+      class="mt-6 inline-block w-fit rounded-sm bg-terracotta px-6 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-terracotta-dark"
+    >
+      Reserve
+    </a>
+  </div>
+</article>

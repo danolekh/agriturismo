@@ -1,0 +1,56 @@
+---
+/**
+ * EstablishingSection — Two-column intro with map placeholder and gallery placeholders
+ * @usage Used in index.astro as <EstablishingSection />
+ */
+
+// TODO: Replace with Strapi API call
+// const res = await fetch(`${import.meta.env.STRAPI_URL}/api/establishing?populate=*`);
+// const { data } = await res.json();
+---
+
+<section class="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+  <div class="grid gap-12 md:grid-cols-2 md:gap-16">
+    <!-- Left column: text + map -->
+    <div class="flex flex-col gap-8">
+      <div>
+        <h2 class="font-serif text-3xl font-semibold text-olive-dark md:text-4xl">
+          A hidden gem near Rome
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-warm-gray">
+          Nestled among ancient olive groves and rolling hills, Oasi Kabir offers an escape
+          into the authentic Italian countryside. Just 45 minutes from Rome, our family-run
+          agriturismo invites you to slow down, breathe deeply, and reconnect with the land.
+        </p>
+      </div>
+
+      <!-- Map placeholder -->
+      <div class="aspect-video w-full rounded-lg bg-sand flex items-center justify-center">
+        <span class="text-warm-gray text-sm">Map placeholder</span>
+      </div>
+    </div>
+
+    <!-- Right column: text + image gallery -->
+    <div class="flex flex-col gap-8">
+      <div>
+        <h3 class="font-serif text-2xl font-semibold text-olive-dark md:text-3xl">
+          Farm to table
+        </h3>
+        <p class="mt-4 text-lg leading-relaxed text-warm-gray">
+          Every meal begins in our garden. We grow seasonal vegetables, press our own olive oil,
+          and raise animals with care. What we don't grow ourselves, we source from our neighbors.
+        </p>
+      </div>
+
+      <!-- Image placeholders -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="aspect-[3/4] rounded-lg bg-sand flex items-center justify-center">
+          <span class="text-warm-gray text-sm">Image</span>
+        </div>
+        <div class="aspect-[3/4] rounded-lg bg-sand flex items-center justify-center">
+          <span class="text-warm-gray text-sm">Image</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,102 @@
+---
+/**
+ * Footer — Site footer with contact, nav, and legal links
+ * @usage Used in index.astro as <Footer />
+ */
+
+const exploreLinks = [
+  { label: "Home", href: "#" },
+  { label: "Rooms", href: "#rooms" },
+  { label: "Experiences", href: "#experiences" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Contact", href: "#contact" },
+];
+
+const infoLinks = [
+  { label: "How to Get Here", href: "#" },
+  { label: "FAQ", href: "#" },
+  { label: "Cancellation Policy", href: "#" },
+  { label: "Accessibility", href: "#" },
+];
+
+const legalLinks = [
+  { label: "Privacy Policy", href: "#" },
+  { label: "Terms & Conditions", href: "#" },
+  { label: "Cookie Policy", href: "#" },
+];
+---
+
+<footer class="bg-charcoal text-cream">
+  <div class="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-20">
+    <div class="grid gap-12 md:grid-cols-4 md:gap-8">
+      <!-- Brand & Contact -->
+      <div>
+        <p class="font-serif text-2xl font-semibold">Oasi Kabir</p>
+        <address class="mt-4 space-y-2 text-sm not-italic leading-relaxed text-cream/70">
+          <p>Località Oasi Kabir<br />00100 Roma (RM)</p>
+          <p>
+            <a href="tel:+390612345678" class="transition-colors hover:text-cream">+39 06 1234 5678</a>
+          </p>
+          <p>
+            <a href="mailto:info@oasikabir.it" class="transition-colors hover:text-cream">info@oasikabir.it</a>
+          </p>
+        </address>
+        <!-- Newsletter placeholder -->
+        <div class="mt-6 h-12 rounded-lg bg-cream/10"></div>
+      </div>
+
+      <!-- Badge / Logo placeholders -->
+      <div class="flex flex-col gap-4">
+        <div class="flex h-20 items-center justify-center rounded-lg bg-cream/10">
+          <span class="text-xs text-cream/40">Badge</span>
+        </div>
+        <div class="flex h-20 items-center justify-center rounded-lg bg-cream/10">
+          <span class="text-xs text-cream/40">Badge</span>
+        </div>
+      </div>
+
+      <!-- Explore nav -->
+      <nav aria-label="Explore">
+        <p class="text-sm font-semibold uppercase tracking-wider text-cream/50">Explore</p>
+        <ul class="mt-4 space-y-2">
+          {exploreLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-cream/70 transition-colors hover:text-cream">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- Information nav -->
+      <nav aria-label="Information">
+        <p class="text-sm font-semibold uppercase tracking-wider text-cream/50">Information</p>
+        <ul class="mt-4 space-y-2">
+          {infoLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-cream/70 transition-colors hover:text-cream">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <hr class="border-cream/20" />
+  <div class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-6 text-sm text-cream/50 md:flex-row md:justify-between md:px-8">
+    <p>&copy; 2026 Oasi Kabir. All rights reserved.</p>
+    <ul class="flex gap-6">
+      {legalLinks.map((link) => (
+        <li>
+          <a href={link.href} class="transition-colors hover:text-cream">
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>

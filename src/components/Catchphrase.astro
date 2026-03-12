@@ -1,0 +1,21 @@
+---
+/**
+ * Catchphrase — Centered quote/tagline section
+ * @props { quote: string } — the quote text
+ * @usage Used in index.astro as <Catchphrase />
+ */
+
+interface Props {
+  quote?: string;
+}
+
+const { quote = "Where the land feeds the soul and the soul feeds the land." } = Astro.props;
+---
+
+<section class="bg-sand px-4 py-16 md:py-24">
+  <blockquote class="mx-auto max-w-4xl text-center">
+    <p class="font-serif text-3xl leading-snug text-olive-dark md:text-5xl lg:text-6xl">
+      &ldquo;{quote}&rdquo;
+    </p>
+  </blockquote>
+</section>

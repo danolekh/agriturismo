@@ -1,0 +1,53 @@
+---
+/**
+ * Header — Fixed site header with hamburger menu, brand name, and book-now CTA
+ * @usage Used in index.astro as <Header />
+ */
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 h-[var(--header-height)] bg-charcoal/70 backdrop-blur-sm">
+  <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-4 md:px-8">
+    <button
+      id="menu-toggle"
+      type="button"
+      class="flex h-10 w-10 items-center justify-center text-cream"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="menu-overlay"
+    >
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+
+    <a href="/" class="font-serif text-lg font-semibold tracking-widest text-cream uppercase">
+      Oasi Kabir
+    </a>
+
+    <a
+      href="#book"
+      class="rounded-sm bg-terracotta px-4 py-2 text-sm font-medium text-cream transition-colors hover:bg-terracotta-dark"
+    >
+      Book now
+    </a>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  toggle?.addEventListener("click", () => {
+    const html = document.documentElement;
+    const isOpen = html.hasAttribute("data-menu-open");
+    if (isOpen) {
+      html.removeAttribute("data-menu-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+    } else {
+      html.setAttribute("data-menu-open", "");
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Close menu");
+    }
+  });
+</script>

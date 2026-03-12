@@ -1,0 +1,33 @@
+---
+/**
+ * Hero — Full-viewport video background hero section
+ * @usage Used in index.astro as <Hero />
+ */
+---
+
+<section class="relative min-h-[calc(100dvh-var(--header-height))] mt-[var(--header-height)] flex items-center justify-center overflow-hidden">
+  <!-- Video placeholder — replace src with actual video -->
+  <video
+    class="absolute inset-0 h-full w-full object-cover"
+    autoplay
+    muted
+    loop
+    playsinline
+    poster="/images/hero-poster.jpg"
+  >
+    <source src="/videos/hero.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-charcoal/40"></div>
+
+  <!-- Fallback content if no video -->
+  <div class="relative z-10 text-center px-4">
+    <h1 class="font-serif text-4xl font-bold text-cream md:text-6xl lg:text-7xl">
+      Oasi Kabir
+    </h1>
+    <p class="mt-4 font-sans text-lg text-cream/80 md:text-xl">
+      An authentic agriturismo in the heart of the Italian countryside
+    </p>
+  </div>
+</section>
