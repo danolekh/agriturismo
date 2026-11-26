@@ -1,0 +1,91 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../Header.astro";
+import MenuOverlay from "../MenuOverlay.astro";
+import Hero from "../Hero.astro";
+import MovingTitle from "../MovingTitle.astro";
+import EstablishingSection from "../EstablishingSection.astro";
+import Catchphrase from "../Catchphrase.astro";
+import RoomsSection from "../RoomsSection.astro";
+import ExperiencesSection from "../ExperiencesSection.astro";
+import Gallery from "../Gallery.astro";
+import Footer from "../Footer.astro";
+
+import {
+  getSiteSettings,
+  getHomepage,
+  getRooms,
+  getEvents,
+  getGalleryAlbums,
+  getNavLinks,
+} from "../../lib/strapi";
+
+const locale = Astro.currentLocale ?? "it";
+
+const [settings, homepage, rooms, events, galleryAlbums] = await Promise.all([
+  getSiteSettings(locale),
+  getHomepage(locale),
+  getRooms(locale),
+  getEvents(locale),
+  getGalleryAlbums(locale),
+]);
+
+const mainLinks = getNavLinks(locale, "main");
+const exploreLinks = getNavLinks(locale, "explore");
+const infoLinks = getNavLinks(locale, "info");
+const legalLinks = getNavLinks(locale, "legal");
+
+// Flatten all album photos for the gallery section
+const galleryPhotos = galleryAlbums.flatMap((a) => a.photos);
+
+const title = settings.default_seo_title
+  ?? (locale === "en"
+    ? "Oasi Kabir | Agriturismo near Rome"
+    : "Oasi Kabir | Agriturismo vicino Roma");
+
+const description = settings.default_seo_desc
+  ?? (locale === "en"
+    ? "Oasi Kabir - An authentic Italian agriturismo experience nestled in the rolling hills near Rome. Farm stay, nature, and tranquility."
+    : "Oasi Kabir - Un'esperienza autentica di agriturismo italiano immersa nelle dolci colline vicino Roma. Soggiorno in fattoria, natura e tranquillità.");
+---
+
+<Layout title={title} description={description} lang={locale}>
+  <Header
+    brand={settings.site_name}
+    bookNowLabel={settings.book_now_label}
+    openMenuLabel={settings.open_menu_label}
+    closeMenuLabel={settings.close_menu_label}
+    currentLocale={locale}
+  />
+  <MenuOverlay links={mainLinks} bookLabel={settings.book_now_label} />
+  <main>
+    <Hero title={homepage.hero_title} subtitle={homepage.hero_subtitle} />
+    <MovingTitle text={homepage.marquee_text} />
+    <EstablishingSection
+      heading={homepage.intro_heading}
+      paragraph={homepage.intro_text}
+      subheading={homepage.intro_subheading}
+      subparagraph={homepage.intro_subtext}
+    />
+    <Catchphrase quote={homepage.catchphrase} />
+    <RoomsSection
+      sectionTitle={settings.rooms_section_title}
+      rooms={rooms}
+      bookLabel={settings.book_now_label}
+    />
+    <ExperiencesSection heading={homepage.events_section_heading} events={events} />
+    <Gallery heading={homepage.gallery_section_heading} images={galleryPhotos} />
+  </main>
+  <Footer
+    brand={settings.site_name}
+    address={settings.address}
+    phone={settings.phone}
+    email={settings.email}
+    copyright={settings.copyright}
+    exploreNavLabel={settings.explore_nav_label}
+    infoNavLabel={settings.info_nav_label}
+    exploreLinks={exploreLinks}
+    infoLinks={infoLinks}
+    legalLinks={legalLinks}
+  />
+</Layout>

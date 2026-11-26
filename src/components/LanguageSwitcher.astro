@@ -1,0 +1,18 @@
+---
+interface Props {
+  currentLocale?: string;
+}
+
+const { currentLocale = Astro.currentLocale ?? "it" } = Astro.props;
+const isItalian = currentLocale !== "en";
+const switchHref = isItalian ? "/en/" : "/";
+const switchLabel = isItalian ? "EN" : "IT";
+---
+
+<a
+  href={switchHref}
+  class="text-sm font-medium text-cream/70 transition-colors hover:text-cream"
+  aria-label={isItalian ? "Switch to English" : "Passa all'italiano"}
+>
+  {switchLabel}
+</a>
